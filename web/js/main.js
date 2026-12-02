@@ -6,6 +6,7 @@ import * as finance from './pages/finance.js';
 import * as meetings from './pages/meetings.js';
 import * as importer from './pages/importer.js';
 import * as registers from './pages/registers.js';
+import { installHelp } from './help.js';
 
 // The family page (family/index.html) sets JK_FAMILY_SITE: open to anyone with
 // the link, read-only, published items only.
@@ -20,6 +21,7 @@ ctx.isStaff = () => !FAMILY_SITE && (ctx.can('priorities:read') || ctx.can('meet
 ctx.preview = () => sessionStorage.getItem('jk.preview') === '1';
 ctx.go = (h) => { if (location.hash === h) route(); else location.hash = h; };
 ctx.refresh = () => route();
+installHelp(main, () => !ctx.isStaff() || ctx.preview());
 
 // ------------------------------------------------------------ session handoff
 (function readHash() {

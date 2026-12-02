@@ -218,3 +218,11 @@ dialog.modal::backdrop { background: rgba(0,0,0,.4); }
 .paper .sumrow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; text-align: center; font-size: 12px; margin: 6px 0; }
 .paper .instr { font-size: 10px; text-align: center; }
 .paper .sec { background: #e6efe8; padding: 3px 6px; margin: 8px 0 2px; font-size: 12px; }
+
+/* ---------- "i" help buttons ---------- */
+.info-btn { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-left: 8px; vertical-align: middle; border-radius: 50%; border: 1.5px solid var(--info); background: #fff; color: var(--info); font: italic 700 13px/1 Georgia, serif; cursor: pointer; padding: 0; }
+.info-btn[aria-expanded="true"] { background: var(--info); color: #fff; }
+.info-btn::before { content: ""; position: absolute; width: 40px; height: 40px; }
+.info-btn { position: relative; }
+.info-text { background: var(--info-bg); color: #18385f; border-left: 4px solid var(--info); padding: 8px 12px; border-radius: 6px; font-size: .92rem; font-weight: 400; margin: 6px 0 10px; flex-basis: 100%; }
+legend .info-btn { margin-left: 6px; }

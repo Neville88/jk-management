@@ -49,7 +49,7 @@ export async function home(main, p, ctx) {
         ${d.recentUpdates.length ? html`<ul>${d.recentUpdates.map((u) => html`<li><a href="#/updates/${u.id}">${u.title}</a><br><span class="muted small">${u.project ? u.project + ' · ' : ''}${fmtDateTime(u.publishedAt)}</span></li>`)}</ul>` : emptyState('No updates published yet.')}
       </section>
     </div>
-    ${d.summaries.map((s) => html`<section class="card" style="margin-top:12px"><h2>${s.title}</h2><p class="muted small">Figures as of ${fmtDate(s.asOf)} (shared ${fmtDateTime(s.publishedAt)}). Not live figures.</p>${s.body ? html`<p>${s.body}</p>` : ''}${summaryTable(s)}</section>`)}
+    ${d.summaries.map((s) => html`<section class="card" style="margin-top:12px"><h2 data-help-key="finance summary">${s.title}</h2><p class="muted small">Figures as of ${fmtDate(s.asOf)} (shared ${fmtDateTime(s.publishedAt)}). Not live figures.</p>${s.body ? html`<p>${s.body}</p>` : ''}${summaryTable(s)}</section>`)}
   `);
 }
 
