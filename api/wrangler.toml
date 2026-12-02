@@ -24,7 +24,7 @@ BACKUP_CRON = "0 1 * * *"
 AUTH_MODE = "open"
 FAMILY_PUBLIC = "yes"
 # The GitHub Pages address (trailing slash).
-APP_ORIGIN = "https://CHANGE-ME.github.io/jk-management/"
+APP_ORIGIN = "https://neville88.github.io/jk-management/"
 # Only used if AUTH_MODE = "access": Cloudflare Zero Trust team domain
 ACCESS_TEAM_DOMAIN = "CHANGE-ME.cloudflareaccess.com"
 # Extraction: "none" (manual entry), "demo" (fictional test values) or "http".
