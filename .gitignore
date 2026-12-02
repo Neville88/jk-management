@@ -1,0 +1,26 @@
+# ---- Private material: never commit ----
+# Real source workbook, filled registers, photos and any exported records.
+*.xlsx
+*.xls
+*.csv
+private/
+.data/
+backups/
+exports/
+# Source PDFs are kept beside the repo for reference; the app has its own
+# printable versions of these forms.
+LUKOOLA_*.pdf
+
+# ---- Secrets ----
+.env
+.env.*
+.dev.vars
+api/.dev.vars
+*.pem
+
+# ---- Build / tooling ----
+node_modules/
+dist/
+.wrangler/
+.DS_Store
+Thumbs.db

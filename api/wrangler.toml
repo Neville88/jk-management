@@ -1,0 +1,37 @@
+# Cloudflare Worker for the private JK Management API.
+# Deploy:  cd api && npx wrangler deploy   (see docs/DEPLOY.md)
+# Secrets are NOT stored here. Set them with `npx wrangler secret put NAME`.
+
+name = "jk-management-api"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# Private storage for JSON records, history, backups and photos.
+# Workers KV: free plan, no payment card. (To use R2 instead, remove this
+# block and add an [[r2_buckets]] binding named DATA.)
+[[kv_namespaces]]
+binding = "DATA_KV"
+id = "CHANGE-ME-kv-namespace-id"
+
+[triggers]
+# Hourly: in-app reminders. 01:00 UTC (04:00 Kampala): daily backup.
+crons = ["0 * * * *", "0 1 * * *"]
+
+[vars]
+BACKUP_CRON = "0 1 * * *"
+# Owner's choice: admins pick their name from a list (no password), and the
+# family page is open to anyone with its link (published items only).
+AUTH_MODE = "open"
+FAMILY_PUBLIC = "yes"
+# The GitHub Pages address (trailing slash).
+APP_ORIGIN = "https://CHANGE-ME.github.io/jk-management/"
+# Only used if AUTH_MODE = "access": Cloudflare Zero Trust team domain
+ACCESS_TEAM_DOMAIN = "CHANGE-ME.cloudflareaccess.com"
+# Extraction: "none" (manual entry), "demo" (fictional test values) or "http".
+OCR_PROVIDER = "none"
+OCR_PROVIDER_APPROVED = "no"
+
+# Set as secrets (wrangler secret put), so names stay out of GitHub:
+#   ADMIN_NAMES             e.g. "Name1,Name2,Name3,Name4" (creates the admins on first use)
+#   ACCESS_AUD, BOOTSTRAP_ADMIN_EMAILS   only if AUTH_MODE = "access"
+#   OCR_ENDPOINT, OCR_API_KEY   only after the owner approves a handwriting provider
